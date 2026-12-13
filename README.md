@@ -1,4 +1,4 @@
-@'
+wassup bejing
 # TabScratch
 
 A lightweight Chrome Extension (Manifest V3) that turns any browser tab into a live vinyl turntable and gate sampler. Capture audio directly from a tab (or load a local audio file), scratch with your mouse on an interactive platter, place cue markers on a live waveform timeline, tweak a 3-band EQ, and export your scratch sessions.
