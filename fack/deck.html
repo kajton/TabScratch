@@ -1,0 +1,79 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vinyl Scratch & Sampler</title>
+  <style>
+    body { width: 660px; background: #121214; color: #e4e4e7; font-family: system-ui, sans-serif; margin: 0; padding: 16px; user-select: none; }
+    .top-bar { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
+    button, .file-btn { background: #27272a; color: #fff; border: 1px solid #3f3f46; padding: 7px 11px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 11px; }
+    button:hover, .file-btn:hover { background: #3f3f46; }
+    button.rec { background: #dc2626; border-color: #ef4444; animation: pulse 1s infinite; }
+    button.rec-out { background: #9333ea; border-color: #a855f7; animation: pulse 1s infinite; }
+    button.playing { background: #16a34a; border-color: #22c55e; }
+    button.arming { background: #eab308; color: #000; border-color: #fef08a; }
+    @keyframes pulse { 50% { opacity: 0.7; } }
+    #status { font-size: 11px; color: #a1a1aa; width: 100%; margin-top: 2px; }
+    .timeline-box { background: #18181b; border: 1px solid #27272a; border-radius: 8px; padding: 8px; margin-bottom: 12px; }
+    .timeline-header { display: flex; justify-content: space-between; font-size: 10px; color: #a1a1aa; text-transform: uppercase; margin-bottom: 4px; }
+    #waveform { width: 100%; height: 68px; background: #09090b; border-radius: 4px; cursor: crosshair; display: block; }
+    .main { display: flex; gap: 20px; align-items: center; background: #1e1e22; padding: 14px; border-radius: 12px; }
+    #vinyl { background: #09090b; border-radius: 50%; cursor: grab; flex-shrink: 0; }
+    #vinyl:active { cursor: grabbing; }
+    .controls { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+    .box { background: #27272a; padding: 9px; border-radius: 8px; }
+    .box h4 { margin: 0 0 6px 0; font-size: 11px; text-transform: uppercase; color: #a1a1aa; }
+    .row { display: flex; justify-content: space-between; align-items: center; font-size: 11px; margin-bottom: 3px; }
+    .pads { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .pad { background: #18181b; border: 2px solid #3f3f46; padding: 6px; border-radius: 6px; font-size: 11px; }
+    .pad.active { background: #eab308; color: #000; border-color: #fef08a; }
+    .pad-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .pad input { width: 38px; background: #27272a; border: 1px solid #52525b; color: #fff; text-align: center; border-radius: 4px; font-size: 11px; }
+    .pad.active input { background: #fff; color: #000; }
+    .mini-btn { padding: 2px 5px; font-size: 9px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <button id="btnRecord">REC TAB</button>
+    <label class="file-btn">LOAD FILE <input type="file" id="fileInput" accept="audio/*" hidden></label>
+    <button id="btnPlay">PLAY / PAUSE</button>
+    <button id="btnRecScratch">REC SCRATCH</button>
+    <div id="status">Play audio on the active tab, then click REC TAB.</div>
+  </div>
+
+  <div class="timeline-box">
+    <div class="timeline-header">
+      <span>Waveform Timeline (Click to seek or place armed cue)</span>
+      <span id="timeDisplay">0.00s / 0.00s</span>
+    </div>
+    <canvas id="waveform" width="628" height="68"></canvas>
+  </div>
+
+  <div class="main">
+    <canvas id="vinyl" width="230" height="230"></canvas>
+
+    <div class="controls">
+      <div class="box">
+        <h4>Tempo: <span id="speedVal">1.00x</span> <button id="btnResetSpeed" class="mini-btn" style="float:right;">Reset</button></h4>
+        <input type="range" id="pitchSlider" min="0.2" max="2.0" step="0.01" value="1.0" style="width:100%;">
+      </div>
+
+      <div class="box">
+        <h4>Equalizer</h4>
+        <div class="row"><span>HIGH</span><input type="range" id="eqHigh" min="-15" max="15" value="0"></div>
+        <div class="row"><span>MID</span><input type="range" id="eqMid" min="-15" max="15" value="0"></div>
+        <div class="row"><span>LOW</span><input type="range" id="eqLow" min="-15" max="15" value="0"></div>
+      </div>
+
+      <div class="box">
+        <h4>Sampler (Hold Key / Set on Timeline)</h4>
+        <div class="pads" id="padsContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="deck.js"></script>
+</body>
+</html>

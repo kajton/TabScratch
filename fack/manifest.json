@@ -1,0 +1,10 @@
+﻿{
+  "manifest_version": 3,
+  "name": "Chrome Vinyl Scratch & Sampler",
+  "version": "1.3",
+  "permissions": ["tabCapture", "activeTab", "scripting"],
+  "action": {
+    "default_popup": "deck.html",
+    "default_title": "Open Vinyl Deck"
+  }
+}
